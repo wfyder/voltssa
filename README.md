@@ -77,6 +77,24 @@ src/
 desenvolvimento ou em um build com `VITE_E2E=1`, o estado fica exposto em `window.__voltStore` para automação E2E
 (Playwright); no build de produção normal ele não é exposto.
 
+### Testes end-to-end com Cypress
+
+Use Node.js 24 para reproduzir o ambiente da primeira rodada. Instale as dependências e inicie o projeto na porta 5173:
+
+```bash
+npm ci
+npm run dev -- --strictPort
+```
+
+Com o Vite aberto, rode a suíte em outro terminal. O primeiro comando usa o Chrome instalado. O segundo abre a interface do Cypress para acompanhar cada passo.
+
+```bash
+npm run test:e2e -- --browser chrome
+npm run test:e2e:open
+```
+
+No modo interativo, escolha um navegador e abra `eletropostos.cy.js`. Consulte o [relatório de testes E2E](docs/relatorio-e2e.md) para ver a lista numerada de cenários e os resultados das execuções.
+
 ## Limitações
 
 Ocupação, reservas, reportes e falhas OCPP são simulados localmente; postos cadastrados ficam salvos só no navegador.

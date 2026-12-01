@@ -6,3 +6,7 @@ dist
 *.local
 .DS_Store
 Thumbs.db
+
+# Artefatos gerados pelo Cypress
+cypress/screenshots/
+cypress/videos/
